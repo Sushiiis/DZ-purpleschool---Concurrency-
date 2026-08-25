@@ -4,12 +4,13 @@ import (
 	"fmt"
 	"math/rand"
 )
-
+//решение:
 func main(){
 	ch1 := make(chan int)
 	ch2 := make(chan int)
 	var numbers []int
 
+	//первая горутина
 	go func(){
 		for i := 0; i < 10; i++ {
 			ri := rand.Intn(101)
@@ -19,7 +20,8 @@ func main(){
 		ch1 <- num
 		}
 	}()
-
+	
+	//вторая горутина
 	go func(){
 		for i := 0; i < 10; i++ {
 			sum := <- ch1
